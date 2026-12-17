@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>avengers5 · 《复仇者联盟5：毁灭之日》上映观察</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --ink:#141814;
+    --ink-2:#2c322c;
+    --gray:#6b726b;
+    --line:#e2e2da;
+    --paper:#fbfaf6;
+    --doom:#146b45;
+    --doom-l:#1d8f5c;
+    --gold:#b8873b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;}
+  ::selection{background:var(--doom);color:#fff;}
+
+  /* ===== 阅读进度条 ===== */
+  .progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+    background:linear-gradient(90deg,var(--doom),var(--doom-l));
+    transition:width .1s linear;
+  }
+
+  /* ===== 顶部导航 ===== */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(12,16,13,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .nav-in{
+    max-width:1180px;margin:0 auto;padding:0 22px;
+    height:58px;display:flex;align-items:center;gap:28px;
+  }
+  .logo{
+    font-family:"Noto Serif SC",serif;font-weight:900;font-size:20px;
+    color:#fff;letter-spacing:.06em;white-space:nowrap;cursor:pointer;
+  }
+  .logo span{color:var(--doom-l);}
+  .nav-links{display:flex;gap:22px;margin-left:auto;overflow:hidden;}
+  .nav-links a{
+    color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;
+    white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent;
+    transition:.2s;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;
+    font-family:inherit;
+  }
+  .nav-links a:hover{color:#fff;border-color:var(--doom-l);}
+  .nav-tag{
+    font-size:12px;color:#0c100d;background:var(--doom-l);
+    padding:3px 10px;border-radius:2px;white-space:nowrap;font-weight:700;
+  }
+
+  /* ===== 报头 ===== */
+  .masthead{
+    max-width:1180px;margin:0 auto;padding:34px 22px 14px;
+    display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:3px double var(--ink);gap:16px;flex-wrap:wrap;
+  }
+  .masthead h1{
+    font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;
+    letter-spacing:.5em;color:var(--ink);
+  }
+  .masthead .date{font-size:13px;color:var(--gray);letter-spacing:.06em;}
+
+  /* ===== 主体 ===== */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px;}
+  .layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;
+    align-items:start;
+  }
+  @media(max-width:940px){
+    .layout{grid-template-columns:minmax(0,1fr);gap:40px;}
+    .side{position:static !important;}
+    .nav-links{display:none;}
+  }
+
+  /* 标题区 */
+  .head{padding:38px 0 26px;border-bottom:1px solid var(--line);}
+  .kicker{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:13px;font-weight:700;color:var(--doom);
+    letter-spacing:.16em;margin-bottom:18px;
+  }
+  .kicker::before{content:"";width:22px;height:2px;background:var(--doom);display:block;}
+  h2.title{
+    font-family:"Noto Serif SC",serif;font-weight:900;
+    font-size:clamp(28px,4.1vw,46px);line-height:1.32;letter-spacing:-.01em;
+  }
+  h2.title em{font-style:normal;color:var(--doom);}
+  .sub{
+    margin-top:18px;font-size:17px;color:#4a514a;line-height:1.8;
+    font-family:"Noto Serif SC",serif;font-weight:400;
+  }
+  .byline{
+    margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 18px;
+    font-size:13px;color:var(--gray);
+  }
+  .byline b{color:var(--ink-2);font-weight:500;}
+
+  /* 数据条（可点击） */
+  .stats{
+    margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);background:#fff;
+  }
+  .stats > div{
+    padding:18px 14px;border-right:1px solid var(--line);text-align:center;
+    cursor:pointer;transition:.22s;position:relative;
+  }
+  .stats > div:last-child{border-right:0;}
+  .stats > div:hover{background:#f2f7f3;transform:translateY(-2px);}
+  .stats > div::after{
+    content:"详情 ↗";position:absolute;right:10px;bottom:6px;
+    font-size:10px;color:var(--doom-l);opacity:0;transition:.2s;letter-spacing:.05em;
+  }
+  .stats > div:hover::after{opacity:1;}
+  .stats .num{
+    display:block;font-family:"Noto Serif SC",serif;font-size:26px;font-weight:900;
+    color:var(--doom);line-height:1.1;
+  }
+  .stats .num small{font-size:14px;font-weight:700;margin-left:2px;}
+  .stats .lab{display:block;font-size:12px;color:var(--gray);margin-top:7px;letter-spacing:.05em;}
+  @media(max-width:600px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stats > div:nth-child(2){border-right:0;}
+    .stats > div:nth-child(1),.stats > div:nth-child(2){border-bottom:1px solid var(--line);}
+  }
+
+  /* 正文 */
+  article{padding-top:8px;}
+  .lead{
+    font-size:18px;line-height:2;margin-top:32px;color:#232823;
+  }
+  .lead::first-letter{
+    float:left;font-family:"Noto Serif SC",serif;font-size:62px;line-height:.9;
+    font-weight:900;color:var(--doom);margin:6px 12px 0 0;
+  }
+  article p{margin-top:20px;font-size:16.5px;color:#282d28;text-align:justify;}
+  h3.sec{
+    font-family:"Noto Serif SC",serif;font-size:23px;font-weight:700;
+    margin:46px 0 4px;padding-left:14px;border-left:5px solid var(--doom);
+    line-height:1.3;
+  }
+  h3.sec + p{margin-top:22px;}
+  .sec-more{
+    display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    font-size:13.5px;color:var(--doom);font-weight:700;cursor:pointer;
+    border-bottom:1px dashed var(--doom-l);padding-bottom:2px;transition:.2s;
+  }
+  .sec-more:hover{gap:12px;color:var(--doom-l);}
+
+  figure{margin:30px 0 6px;}
+  figure img{width:100%;border:1px solid var(--line);cursor:zoom-in;transition:.3s;}
+  figure img:hover{filter:brightness(1.03);}
+  figcaption{
+    font-size:12.5px;color:var(--gray);margin-top:10px;line-height:1.6;
+    border-left:2px solid var(--line);padding-left:10px;
+  }
+  figcaption::after{content:" · 点击图片可放大";color:#a9afa9;}
+
+  /* 引语 */
+  .quote{
+    margin:32px 0;padding:26px 28px;background:#0f1410;color:#e7eae4;
+    font-family:"Noto Serif SC",serif;font-size:19px;line-height:1.85;
+    position:relative;overflow:hidden;cursor:pointer;transition:.3s;
+  }
+  .quote:hover{background:#16211a;}
+  .quote::before{
+    content:"”";position:absolute;right:18px;top:-32px;
+    font-size:120px;color:rgba(29,143,92,.28);font-family:Georgia,serif;
+  }
+  .quote span{
+    display:block;margin-top:12px;font-size:13px;color:#8fae9c;
+    font-family:"Noto Sans SC",sans-serif;letter-spacing:.08em;
+  }
+
+  /* 数据表 */
+  table{width:100%;border-collapse:collapse;margin:26px 0 10px;font-size:14.5px;}
+  caption{
+    text-align:left;font-size:13px;color:var(--gray);padding-bottom:10px;
+  }
+  th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;}
+  th{
+    background:#f0efe7;font-weight:700;font-size:13px;color:var(--ink-2);
+    letter-spacing:.04em;
+  }
+  td strong{color:var(--doom);font-family:"Noto Serif SC",serif;}
+  tr:last-child td{border-bottom:1px solid var(--ink);}
+
+  /* 卡片组（可点击） */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0 4px;}
+  @media(max-width:700px){.cards{grid-template-columns:1fr;}}
+  .card{
+    background:#fff;border:1px solid var(--line);padding:18px 18px 16px;
+    cursor:pointer;transition:.25s;position:relative;
+  }
+  .card:hover{border-color:var(--doom-l);box-shadow:0 10px 26px -16px rgba(20,107,69,.55);transform:translateY(-3px);}
+  .card h4{font-size:15px;margin-bottom:7px;font-weight:700;color:var(--doom);display:flex;justify-content:space-between;gap:8px;}
+  .card h4 i{font-style:normal;color:#bdc3bd;font-size:12px;transition:.2s;}
+  .card:hover h4 i{color:var(--doom-l);transform:translateX(3px);}
+  .card p{font-size:14px;line-height:1.75;color:#444a44;margin:0;}
+
+  /* ===== 互动入口区 ===== */
+  .entries{
+    margin:54px 0 0;padding:30px 0 0;border-top:3px double var(--ink);
+  }
+  .entries h3{
+    font-family:"Noto Serif SC",serif;font-size:20px;margin-bottom:6px;
+  }
+  .entries .hint{font-size:13px;color:var(--gray);margin-bottom:20px;}
+  .entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:860px){.entry-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.entry-grid{grid-template-columns:1fr;}}
+  .entry{
+    background:#0f1410;color:#e7eae4;padding:22px 18px 20px;cursor:pointer;
+    position:relative;overflow:hidden;transition:.3s;min-height:132px;
+    display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+  }
+  .entry::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(29,143,92,.55),transparent 65%);
+    opacity:0;transition:.35s;
+  }
+  .entry:hover::after{opacity:1;}
+  .entry:hover{transform:translateY(-4px);}
+  .entry .no{
+    position:absolute;top:12px;right:14px;font-family:"Noto Serif SC",serif;
+    font-size:30px;font-weight:900;color:rgba(255,255,255,.09);line-height:1;
+  }
+  .entry b{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;position:relative;z-index:2;}
+  .entry small{font-size:12px;color:#93a398;position:relative;z-index:2;line-height:1.6;}
+
+  /* 侧栏 */
+  .side{position:sticky;top:78px;}
+  .panel{border-top:3px solid var(--ink);padding-top:14px;margin-bottom:34px;}
+  .panel h5{
+    font-family:"Noto Serif SC",serif;font-size:14px;letter-spacing:.2em;
+    font-weight:700;margin-bottom:14px;
+  }
+  .facts{font-size:13.5px;line-height:1.7;}
+  .facts div{
+    display:flex;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line);
+  }
+  .facts dt{color:var(--gray);flex:0 0 62px;}
+  .facts dd{color:var(--ink-2);flex:1;min-width:0;}
+  .readlist{list-style:none;}
+  .readlist li{
+    font-size:14px;padding:11px 0;border-bottom:1px dotted var(--line);
+    display:flex;gap:10px;align-items:baseline;cursor:pointer;transition:.2s;
+  }
+  .readlist li:hover{padding-left:6px;color:var(--doom);}
+  .readlist li b{color:var(--doom);font-family:"Noto Serif SC",serif;font-size:15px;}
+
+  /* ===== 详情页 ===== */
+  .detail{display:none;}
+  .detail.on{display:block;}
+  .detail-hero{
+    background:#0c100d;color:#e7eae4;padding:52px 22px 44px;position:relative;overflow:hidden;
+  }
+  .detail-hero::before{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+    background:radial-gradient(circle,rgba(29,143,92,.35),transparent 70%);
+  }
+  .detail-hero-in{max-width:980px;margin:0 auto;position:relative;z-index:2;}
+  .detail-kicker{
+    font-size:12px;letter-spacing:.24em;color:var(--doom-l);font-weight:700;margin-bottom:14px;
+  }
+  .detail-hero h2{
+    font-family:"Noto Serif SC",serif;font-size:clamp(26px,4vw,42px);
+    line-height:1.3;font-weight:900;
+  }
+  .detail-hero p{
+    margin-top:16px;font-size:15.5px;color:#a9b6ac;max-width:720px;line-height:1.85;
+  }
+  .detail-wrap{max-width:980px;margin:0 auto;padding:34px 22px 76px;}
+  .backbar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:6px;
+  }
+  .btn-back{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+    background:none;border:1px solid var(--ink);color:var(--ink);
+    font-family:inherit;font-size:13.5px;padding:8px 16px;transition:.22s;
+  }
+  .btn-back:hover{background:var(--ink);color:#fff;gap:12px;}
+  .crumb{font-size:12.5px;color:var(--gray);margin-left:auto;}
+
+  .dp{margin-top:22px;font-size:16.5px;color:#282d28;line-height:1.95;text-align:justify;}
+  .dp + .dp{margin-top:16px;}
+  .dsub{
+    font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;
+    margin:38px 0 6px;padding-left:12px;border-left:4px solid var(--doom);
+  }
+
+  /* 评分 / 条形图 */
+  .bars{margin:22px 0 6px;display:grid;gap:16px;}
+  .bar-row{font-size:14px;}
+  .bar-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px;}
+  .bar-top span:first-child{color:var(--ink-2);}
+  .bar-top span:last-child{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--doom);}
+  .bar-track{height:12px;background:#ebeae2;overflow:hidden;}
+  .bar-fill{
+    height:100%;width:0;background:linear-gradient(90deg,var(--doom),var(--doom-l));
+    transition:width 1.1s cubic-bezier(.22,.8,.3,1);
+  }
+  .bar-fill.alt{background:linear-gradient(90deg,#b8873b,#d8ab5f);}
+
+  /* 评分环 */
+  .score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 4px;}
+  @media(max-width:640px){.score-grid{grid-template-columns:1fr;}}
+  .score-box{
+    border:1px solid var(--line);background:#fff;padding:20px;text-align:center;
+  }
+  .score-box .site{font-size:12px;color:var(--gray);letter-spacing:.1em;}
+  .score-box .val{
+    font-family:"Noto Serif SC",serif;font-size:38px;font-weight:900;color:var(--doom);
+    line-height:1.2;margin:6px 0 2px;
+  }
+  .score-box .val small{font-size:15px;}
+  .score-box .note{font-size:12px;color:#8b918b;}
+
+  /* 评价两极 */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;}
+  @media(max-width:700px){.split{grid-template-columns:1fr;}}
+  .split-col{border:1px solid var(--line);background:#fff;padding:20px;}
+  .split-col h4{font-size:14px;letter-spacing:.08em;margin-bottom:12px;}
+  .split-col.good h4{color:var(--doom);}
+  .split-col.bad h4{color:#a4402f;}
+  .split-col li{list-style:none;font-size:14px;padding:9px 0;border-bottom:1px dotted var(--line);line-height:1.7;}
+  .split-col li:last-child{border-bottom:0;}
+
+  /* 阵营切换 */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px;}
+  .tab{
+    padding:9px 18px;border:1px solid var(--line);background:#fff;cursor:pointer;
+    font-family:inherit;font-size:13.5px;color:var(--ink-2);transition:.2s;
+  }
+  .tab:hover{border-color:var(--doom-l);}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .team{display:none;}
+  .team.on{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;animation:fade .4s ease both;}
+  @media(max-width:700px){.team.on{grid-template-columns:1fr;}}
+  /* 角色翻转卡 */
+  .member{perspective:1200px;cursor:pointer;transition:transform .3s;}
+  .member:hover{transform:translateY(-4px);}
+  .member-inner{
+    position:relative;transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.4,.15,.2,1);
+  }
+  .member:hover .member-inner,
+  .member.flipped .member-inner{transform:rotateY(180deg);}
+  .member-face{
+    border:1px solid var(--line);background:#fff;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .member-face.front{position:relative;overflow:hidden;padding:16px 18px 18px;height:100%;}
+  .member-face.front::before{
+    content:"";position:absolute;left:0;top:0;height:2px;width:0;
+    background:linear-gradient(90deg,var(--doom),var(--doom-l));transition:width .45s ease;
+  }
+  .member:hover .member-face.front::before,
+  .member.flipped .member-face.front::before{width:100%;}
+  .member-face b{display:block;font-family:"Noto Serif SC",serif;font-size:16px;color:var(--ink);}
+  .member .actor{font-size:12.5px;color:var(--doom);margin:4px 0 6px;letter-spacing:.04em;}
+  .member-face p{font-size:13.5px;color:#5a615a;line-height:1.7;}
+  .flip-hint{
+    display:inline-block;margin-top:12px;font-size:11.5px;color:var(--doom-l);
+    letter-spacing:.08em;border-bottom:1px dashed rgba(29,143,92,.5);padding-bottom:1px;
+  }
+  .flip-hint::after{content:" ↻";}
+  .member-face.back{
+    position:absolute;inset:0;transform:rotateY(180deg);
+    padding:0;overflow:hidden;background:#0b100d;
+    box-shadow:0 16px 34px -20px rgba(20,107,69,.8);
+  }
+  .member-face.back img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;
+  }
+  .member-face.back::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(5,9,7,.94) 0%,rgba(5,9,7,.35) 38%,rgba(5,9,7,0) 68%);
+  }
+  .back-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;}
+  .back-cap b{display:block;color:#fff;font-size:15px;font-family:"Noto Serif SC",serif;}
+  .back-cap span{display:block;margin-top:3px;font-size:12px;color:#8fe0bd;letter-spacing:.04em;}
+  .back-cap em{
+    display:block;margin-top:6px;font-style:normal;font-size:11px;color:#8a978d;letter-spacing:.06em;
+  }
+
+  .pick{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin-top:46px;padding-top:24px;border-top:1px solid var(--line);
+  }
+  .pick .btn-back{margin-left:auto;}
+
+  /* 灯箱 */
+  .lightbox{
+    position:fixed;inset:0;background:rgba(6,9,7,.94);z-index:200;
+    display:none;align-items:center;justify-content:center;padding:30px;
+  }
+  .lightbox.on{display:flex;animation:fade .25s ease both;}
+  .lightbox img{max-width:min(1000px,92vw);max-height:88vh;object-fit:contain;border:1px solid rgba(255,255,255,.15);}
+  .lightbox .close{
+    position:absolute;top:22px;right:28px;color:#fff;font-size:34px;line-height:1;
+    cursor:pointer;opacity:.7;transition:.2s;
+  }
+  .lightbox .close:hover{opacity:1;transform:rotate(90deg);}
+
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+
+  /* ===== 主题切换 ===== */
+  .theme-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    width:auto;padding:6px 12px;cursor:pointer;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+    color:#e7eae4;font-family:inherit;font-size:12.5px;border-radius:2px;
+    transition:.25s;white-space:nowrap;
+  }
+  .theme-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px);}
+  .theme-btn i{font-style:normal;font-size:14px;line-height:1;}
+
+  /* ===== 深色主题 ===== */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --ink:#e9ede7;
+    --ink-2:#c6cec5;
+    --gray:#8d978d;
+    --line:#2a332c;
+    --paper:#0e1210;
+    --doom:#3fcb93;
+    --doom-l:#57dea8;
+    --gold:#d2a054;
+  }
+  html[data-theme="dark"] body{background:#0e1210;color:#dfe5de;}
+  html[data-theme="dark"] ::selection{background:var(--doom-l);color:#08120c;}
+
+  html[data-theme="dark"] .masthead{border-bottom-color:#3a453c;}
+  html[data-theme="dark"] h2.title{color:#f2f5f0;}
+  html[data-theme="dark"] .sub,
+  html[data-theme="dark"] .lead,
+  html[data-theme="dark"] article p,
+  html[data-theme="dark"] .dp{color:#c9d1c8;}
+
+  html[data-theme="dark"] .stats{background:#151b16;border-color:var(--line);}
+  html[data-theme="dark"] .stats > div{border-color:var(--line);}
+  html[data-theme="dark"] .stats > div:hover{background:#1b241d;}
+
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .member-face,
+  html[data-theme="dark"] .score-box,
+  html[data-theme="dark"] .split-col,
+  html[data-theme="dark"] .tab{background:#151b16;border-color:var(--line);color:var(--ink-2);}
+  html[data-theme="dark"] .card p,
+  html[data-theme="dark"] .member-face p{color:#a9b3a9;}
+  html[data-theme="dark"] .card:hover{border-color:var(--doom-l);box-shadow:0 14px 30px -18px rgba(63,203,147,.7);}
+  html[data-theme="dark"] .tab.on{background:var(--doom);border-color:var(--doom);color:#08120c;}
+  html[data-theme="dark"] .tab:hover{border-color:var(--doom-l);}
+
+  html[data-theme="dark"] th{background:#1c241e;color:#d5ddd4;}
+  html[data-theme="dark"] td,html[data-theme="dark"] th{border-color:var(--line);}
+  html[data-theme="dark"] tr:last-child td{border-bottom-color:#4a564c;}
+
+  html[data-theme="dark"] figure img{border-color:var(--line);}
+  html[data-theme="dark"] figcaption{border-left-color:#333e35;}
+  html[data-theme="dark"] .figcaption::after,
+  html[data-theme="dark"] figcaption::after{color:#66705f;}
+
+  html[data-theme="dark"] .bar-track{background:#232c26;}
+  html[data-theme="dark"] .score-box .note{color:#8b958b;}
+
+  html[data-theme="dark"] .btn-back{border-color:#4a564c;color:var(--ink);}
+  html[data-theme="dark"] .btn-back:hover{background:var(--doom);border-color:var(--doom);color:#08120c;}
+
+  html[data-theme="dark"] .detail-hero{background:#080d09;}
+  html[data-theme="dark"] .detail-hero p{color:#9fae9f;}
+
+  html[data-theme="dark"] .quote{background:#16211a;}
+  html[data-theme="dark"] .entry{background:#182019;}
+  html[data-theme="dark"] .readlist li:hover{color:var(--doom-l);}
+  html[data-theme="dark"] .lightbox{background:rgba(3,6,4,.96);}
+  html[data-theme="dark"] .nav{background:rgba(8,11,9,.96);}
+  html[data-theme="dark"] footer{background:#080b09;}
+  html[data-theme="dark"] .sec-more,html[data-theme="dark"] .click-text{color:var(--doom-l);}
+
+  /* 页脚 */
+  footer{background:#0c100d;color:#9aa298;padding:44px 0 50px;font-size:13px;}
+  .foot-in{max-width:1180px;margin:0 auto;padding:0 22px;}
+  .foot-in h6{
+    color:#e7eae4;font-family:"Noto Serif SC",serif;font-size:14px;
+    letter-spacing:.2em;margin-bottom:14px;
+  }
+  .sources{display:flex;flex-wrap:wrap;gap:8px 20px;line-height:1.9;}
+  .sources a{color:#8fae9c;text-decoration:none;border-bottom:1px solid rgba(143,174,156,.3);}
+  .sources a:hover{color:#c9e3d4;}
+  .copy{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);
+    color:#6b726b;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ===== 顶部导航 ===== -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="logo" data-view="home">avengers<span>5</span></div>
+    <div class="nav-links">
+      <a data-view="home">头条</a>
+      <a data-view="boxoffice">票房</a>
+      <a data-view="review">口碑</a>
+      <a data-view="cast">阵容</a>
+      <a data-view="doom">毁灭博士</a>
+      <a data-view="archive">影片档案</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色模式"><i>◐</i><span>深色</span></button>
+    <div class="nav-tag">2026 贺岁档</div>
+  </div>
+</nav>
+
+<div class="masthead" id="masthead">
+  <h1>影视 · 产业观察</h1>
+  <div class="date">2026年12月17日 星期四 · 第 A07 版</div>
+</div>
+
+<!-- ===== 首页视图 ===== -->
+<main id="viewHome">
+<div class="wrap">
+  <div class="layout">
+
+    <article>
+      <header class="head">
+        <div class="kicker">焦点 · 复仇者联盟5：毁灭之日</div>
+        <h2 class="title">等了七年，<em>复联5</em>首日卷走2.3亿：<br>情怀撑起票房，口碑当场撕裂</h2>
+        <p class="sub">12月16日，漫威新片《复仇者联盟5：毁灭之日》在中国内地上映，比北美提前两天。首日票房占比高达98.4%，排片占比74.8%，几乎以单片之力把冷清了大半年的市场抬高了一个量级——与此同时，豆瓣开分6.3、烂番茄新鲜度50%，把这部"情怀大片"推上舆论风口。</p>
+        <div class="byline">
+          <span>本报记者 <b>综合报道</b></span>
+          <span>2026-12-17 07:40</span>
+          <span>点击页面任意卡片可进入对应专题</span>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div data-view="boxoffice"><span class="num">2.3<small>亿</small></span><span class="lab">内地首日票房</span></div>
+        <div data-view="boxoffice"><span class="num">98.4<small>%</small></span><span class="lab">首日票房占比</span></div>
+        <div data-view="boxoffice"><span class="num">74.8<small>%</small></span><span class="lab">首日排片占比</span></div>
+        <div data-view="review"><span class="num">6.3</span><span class="lab">豆瓣开分</span></div>
+      </div>
+
+      <p class="lead">作为2019年《复仇者联盟4：终局之战》之后让全球影迷等待七年的续作，这部片子的开场几乎没有悬念：12月16日9点正式公映，截至当天18点，首日票房已达2.3亿元，票房占比98.4%；上映前一天，全国单日大盘票房还只有1500万元，一部电影让市场在一夜之间被抬高十多倍。</p>
+
+      <p>比《复联4》更进一步的是待遇。七年前《复联4》内地曾超前北美两天上映，七年后同样的"特权"再次给到《复联5》；更特殊的是版本制式——此次 IMAX 版本在中国内地独家上映，中国也因此成为全球唯一能在大银幕上看到该片 IMAX 版的市场。据灯塔专业版，影片上映前预售总票房已突破3亿元，业内预测总票房约24.08亿元。</p>
+
+      <figure class="reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YLlPbfu01oFNiLxEFZBcV9btnqh" alt="《复仇者联盟5：毁灭之日》中国内地版海报">
+        <figcaption>《复仇者联盟5：毁灭之日》内地版海报。上部为戴面具的毁灭博士，下方是三阵营英雄集结，标语写着"选择皆有代价 毁灭将至 终局未定"。</figcaption>
+      </figure>
+
+      <h3 class="sec" id="boxoffice">一、用情怀托起的票房</h3>
+      <p>从排片表看，这几乎是"独占式"的开局。据猫眼专业版，截至12月16日18点，《复联5》排片占比74.8%，同档期的《悲惨世界》、王俊凯"当·潮汐漫溢"演唱会大电影、《偷偷藏不住》等影片排片占比均在4%以下。城市票房方面，上海、北京、广州、成都、深圳、杭州位居前列；杭州拱墅万达广场激光IMAX店当天一早就排起了长队。</p>
+      <p>2026年贺岁档自11月27日开启，据灯塔专业版统计，截至12月16日档期内总票房（含预售）已突破9亿元，《复联5》与《泥面人》、王俊凯演唱会电影暂列档期票房前三。</p>
+      <div class="sec-more" data-view="boxoffice">进入「票房战报」查看完整数据 ↗</div>
+
+      <figure class="reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S3EAbKM9ToTXA6x39lUcK4BwnSg" alt="猫眼专业版12月16日实时票房截图">
+        <figcaption>12月16日18:15，猫眼专业版实时大盘显示，《复联5》单日票房23250.65万元，票房占比98.4%，排片占比74.8%。</figcaption>
+      </figure>
+
+      <h3 class="sec" id="review">二、口碑：一半"爷青回"，一半"看得睡着"</h3>
+      <p>票房不是问题，评价是。影片首日口碑迅速两极分化，"复联5遭差评"等话题登上热搜。豆瓣开分6.3，在系列中处于末段；海外解禁评论同样冷淡——烂番茄新鲜度50%、Metacritic 41分，均为《复联》系列电影最低。</p>
+      <p>给出差评的观众，矛头大多指向叙事。不少人认为《复联5》剧情与《复联3》过于相似，都是"反派主导—英雄分头抵抗—阶段性惨败—悬念收尾"的套路；角色过多也被反复提及——三个宇宙的数十位英雄扎堆出场，导致剧情单薄零碎、人物刻画不足，有观众直言"上映40分钟后昏昏欲睡"。</p>
+
+      <div class="quote" data-view="review">
+        对于看着漫威二十多年一路走过来的粉丝而言，与那些经典角色又一次重逢和告别所带来的情感冲击，足以值回票价。
+        <span>—— 一位给出好评的"铁粉"观众 · 点击查看口碑拆解</span>
+      </div>
+
+      <figure class="reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KzTjbM8zmoy9Z3x2ZbjcT9pRnhh" alt="豆瓣《复仇者联盟5》页面截图">
+        <figcaption>豆瓣页面显示，《复联5》开分6.3，22597人评分，2.7万人看过、10.9万人想看。</figcaption>
+      </figure>
+
+      <h3 class="sec" id="story">三、这次的反派，是曾经的钢铁侠</h3>
+      <p>影片由执导过《复联3》《复联4》的罗素兄弟回归执导，凯文·费奇任制片，艾伦·西尔维斯特里继续操刀配乐，片长151分钟。故事的核心设定来自漫画《Time Runs Out》中的"入侵"（incursion）——两个宇宙相互坍缩、彼此毁灭。</p>
+      <p>按导演安东尼·罗素的说法，面对入侵只有两条路：摧毁正在入侵的那个宇宙以保住自己，或者设法阻止入侵发生。前者自私，后者无私，"这个故事就是关于人们带着不同观点去面对这个问题"。而在倒计时之外，真正的威胁是维克多·冯·杜姆——由小罗伯特·唐尼饰演。</p>
+      <div class="sec-more" data-view="doom">进入「毁灭博士」专题 ↗</div>
+
+      <div class="cards">
+        <div class="card" data-view="cast">
+          <h4><span>复仇者阵营</span><i>↗</i></h4>
+          <p>克里斯·海姆斯沃斯（雷神）、克里斯·埃文斯（史蒂夫·罗杰斯）、安东尼·麦凯（美国队长）、保罗·路德（蚁人）、刘思慕（尚气）、佛罗伦斯·珀（叶莲娜）等回归。</p>
+        </div>
+        <div class="card" data-view="cast">
+          <h4><span>神奇四侠</span><i>↗</i></h4>
+          <p>佩德罗·帕斯卡（神奇先生）、凡妮莎·柯比（隐形女）、约瑟夫·奎恩（霹雳火）、埃邦·莫斯-巴赫拉赫（石头人）。杜姆是里德的老对手。</p>
+        </div>
+        <div class="card" data-view="cast">
+          <h4><span>X 战警</span><i>↗</i></h4>
+          <p>帕特里克·斯图尔特、伊恩·麦克莱恩、詹姆斯·麦斯登、丽贝卡·罗梅恩等2000年代《X战警》系列的演员回归各自角色，跨代同框。</p>
+        </div>
+        <div class="card" data-view="archive">
+          <h4><span>影片档案</span><i>↗</i></h4>
+          <p>151 分钟、动作/科幻/冒险，内地12月16日、北美12月18日上映，罗素兄弟执导，凯文·费奇制片。</p>
+        </div>
+      </div>
+
+      <h3 class="sec">四、还能不能为贺岁档谋个好局？</h3>
+      <p>一个值得注意的细节是：这部被视为"救市之作"的电影，来的时机恰到好处。2026年的内地市场在下半年长期清淡，而《复联5》用74.8%的排片、98.4%的票房占比，把整个贺岁档的天花板重新抬了起来。</p>
+      <p>问题在于后劲。首日票房由核心粉丝的"必看"需求堆起来，此后的走势则取决于口碑能否把路人观众拉进影院。以6.3分的豆瓣开分与50%的烂番茄新鲜度来看，24.08亿元的预测总票房并不轻松；北美将于12月18日正式公映，海外口碑与首周末成绩，将决定这部收官之作最终停在哪里。</p>
+      <p>对内地观众而言，还有一个独家福利：想在大银幕上看 IMAX 版《复联5》，全世界只有中国内地这一个市场。</p>
+
+      <figure class="reveal">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O1NpbWCzoo6iS6xYj6JcMinJn9f" alt="毁灭博士披斗篷的单人海报">
+        <figcaption>2026年7月发布的毁灭博士单人海报，标语 "DOOMSDAY 2026"。</figcaption>
+      </figure>
+
+      <!-- 互动入口 -->
+      <section class="entries">
+        <h3>继续探索</h3>
+        <div class="hint">点击下方任意卡片，进入该主题的独立画面；按浏览器返回键或页内按钮可回到本篇。</div>
+        <div class="entry-grid">
+          <div class="entry" data-view="boxoffice">
+            <span class="no">01</span>
+            <b>票房战报</b>
+            <small>首日2.3亿、预测24.08亿，数据条一览</small>
+          </div>
+          <div class="entry" data-view="review">
+            <span class="no">02</span>
+            <b>口碑拆解</b>
+            <small>豆瓣6.3、烂番茄50%，好评与差评都说了什么</small>
+          </div>
+          <div class="entry" data-view="cast">
+            <span class="no">03</span>
+            <b>三阵营阵容</b>
+            <small>复仇者 / X战警 / 神奇四侠，切换查看</small>
+          </div>
+          <div class="entry" data-view="doom">
+            <span class="no">04</span>
+            <b>毁灭博士</b>
+            <small>唐尼从钢铁侠到反派，人物与设定解析</small>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <aside class="side">
+      <div class="panel">
+        <h5>影片档案</h5>
+        <dl class="facts">
+          <div><dt>片名</dt><dd>复仇者联盟5：毁灭之日<br>Avengers: Doomsday</dd></div>
+          <div><dt>导演</dt><dd>安东尼·罗素 / 乔·罗素</dd></div>
+          <div><dt>制片</dt><dd>凯文·费奇</dd></div>
+          <div><dt>配乐</dt><dd>艾伦·西尔维斯特里</dd></div>
+          <div><dt>片长</dt><dd>151 分钟</dd></div>
+          <div><dt>内地</dt><dd>2026年12月16日</dd></div>
+          <div><dt>北美</dt><dd>2026年12月18日</dd></div>
+        </dl>
+      </div>
+
+      <div class="panel">
+        <h5>数字速览</h5>
+        <ul class="readlist">
+          <li data-view="boxoffice"><b>98.4%</b><span>首日票房占比，其余影片合计不足2%</span></li>
+          <li data-view="boxoffice"><b>3 亿</b><span>上映前预售总票房</span></li>
+          <li data-view="boxoffice"><b>24.08 亿</b><span>灯塔预测内地总票房</span></li>
+          <li data-view="review"><b>6.3</b><span>豆瓣开分，系列末段</span></li>
+          <li data-view="doom"><b>151′</b><span>片长，罗素兄弟执导</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h5>相关阅读</h5>
+        <ul class="readlist">
+          <li data-view="doom"><b>01</b><span>三大阵营为何被迫同台："入侵"到底是什么</span></li>
+          <li data-view="doom"><b>02</b><span>唐尼回归：从钢铁侠到毁灭博士</span></li>
+          <li data-view="boxoffice"><b>03</b><span>2026贺岁档战报：一部片抬高整个大盘</span></li>
+          <li data-view="archive"><b>04</b><span>影片档案：主创、片长与上映信息</span></li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</div>
+</main>
+
+<!-- ===== 详情视图 ===== -->
+<section class="detail" id="viewDetail">
+  <div class="detail-hero">
+    <div class="detail-hero-in">
+      <div class="detail-kicker" id="dKicker"></div>
+      <h2 id="dTitle"></h2>
+      <p id="dSub"></p>
+    </div>
+  </div>
+  <div class="detail-wrap">
+    <div class="backbar">
+      <button class="btn-back" data-back>← 返回首页</button>
+      <span class="crumb" id="dCrumb"></span>
+    </div>
+    <div id="dBody"></div>
+    <div class="pick">
+      <button class="btn-back" data-back>← 返回首页</button>
+      <button class="btn-back" data-view="boxoffice">票房战报</button>
+      <button class="btn-back" data-view="review">口碑拆解</button>
+      <button class="btn-back" data-view="cast">三阵营阵容</button>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="close" id="lbClose">×</span>
+  <img id="lbImg" src="" alt="放大查看">
+</div>
+
+<footer>
+  <div class="foot-in">
+    <h6>资料来源</h6>
+    <div class="sources">
+      <a href="https://m.gmw.cn/2026-12/17/content_1304595786.htm" target="_blank" rel="noopener">光明网 / 大河报</a>
+      <a href="https://www.thepaper.cn/newsDetail_forward_34709385" target="_blank" rel="noopener">澎湃新闻</a>
+      <a href="https://k.sina.com.cn/article_1737737970_6793c6f202001vywk.html" target="_blank" rel="noopener">新浪新闻 / 新民晚报</a>
+      <a href="https://view.inews.qq.com/k/20261216A0BN4A00" target="_blank" rel="noopener">腾讯新闻</a>
+      <a href="https://www.marvel.com/articles/movies/avengers-doomsday-incursions-multiverse-explained" target="_blank" rel="noopener">Marvel 官方</a>
+      <a href="https://www.disneyplus.com/explore/articles/avengers-doomsday" target="_blank" rel="noopener">Disney+</a>
+      <a href="https://editorial.rottentomatoes.com/article/everything-we-know-about-avengers-doomsday/" target="_blank" rel="noopener">Rotten Tomatoes</a>
+    </div>
+    <div class="copy">
+      <span>本页为演示用新闻版面，数据整理自上述公开报道，票房与评分随时间变化，请以平台实时数据为准。</span>
+      <span>avengers5 · 影视产业观察</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= 详情视图数据 ================= */
+const VIEWS = {
+  boxoffice: {
+    kicker: "01 / 票房战报",
+    title: "一部片抬高整个大盘：首日2.3亿怎么来的",
+    sub: "上映前一天全国单日大盘只有1500万元，12月16日一部《复联5》把市场一夜之间放大十多倍。数字背后，是74.8%的排片和98.4%的票房占比共同构成的\"独占式\"开局。",
+    body: `
+      <p class="dp">据猫眼专业版，12月16日13时52分，《复联5》实时票房突破2亿元；至18时，首日票房报2.3亿元。当天它拿走了全国74.8%的排片、98.4%的票房，同档期的《悲惨世界》、王俊凯"当·潮汐漫溢"演唱会大电影、《偷偷藏不住》排片均在4%以下。</p>
+      <div class="bars" id="bars1">
+        <div class="bar-row"><div class="bar-top"><span>首日票房占全大盘</span><span>98.4%</span></div><div class="bar-track"><div class="bar-fill" data-w="98.4"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>首日排片占比</span><span>74.8%</span></div><div class="bar-track"><div class="bar-fill" data-w="74.8"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>同档期其他影片合计排片</span><span>&lt;20%</span></div><div class="bar-track"><div class="bar-fill alt" data-w="20"></div></div></div>
+      </div>
+      <h4 class="dsub">预售就已经"爆了"</h4>
+      <p class="dp">上映前一日，《复联5》预售总票房突破3亿元，城市票房以上海、北京、广州、成都、深圳、杭州居前。灯塔专业版预测其内地总票房约24.08亿元。</p>
+      <table>
+        <caption>关键数据一览（来源：猫眼专业版 / 灯塔专业版 / 豆瓣）</caption>
+        <thead><tr><th>指标</th><th>数据</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>内地首日票房</td><td><strong>2.3 亿元</strong></td><td>截至12月16日18点</td></tr>
+          <tr><td>预售票房</td><td><strong>3 亿元+</strong></td><td>截至12月15日</td></tr>
+          <tr><td>预测总票房</td><td><strong>24.08 亿元</strong></td><td>灯塔专业版</td></tr>
+          <tr><td>贺岁档累计</td><td><strong>9 亿元+</strong></td><td>含预售，截至12月16日</td></tr>
+        </tbody>
+      </table>
+      <h4 class="dsub">后劲看口碑</h4>
+      <p class="dp">首日由核心粉丝的"必看"需求堆起，之后靠的是路人观众。以豆瓣6.3、烂番茄50%的口碑来看，24亿元的预测并不轻松——北美12月18日公映后的海外成绩，会直接影响这部收官作的最终落点。</p>
+    `
+  },
+  review: {
+    kicker: "02 / 口碑拆解",
+    title: "豆瓣6.3、烂番茄50%：争议到底在哪",
+    sub: "首日口碑迅速两极分化，“复联5遭差评”登上热搜。有人说是粉丝盛宴，有人40分钟后开始走神。三方评分与两派观点，基本指向同一个问题：叙事是否只是复刻了《复联3》。",
+    body: `
+      <div class="score-grid">
+        <div class="score-box"><div class="site">豆瓣</div><div class="val">6.3</div><div class="note">开分，逾2.2万人评分</div></div>
+        <div class="score-box"><div class="site">烂番茄新鲜度</div><div class="val">50<small>%</small></div><div class="note">系列最低</div></div>
+        <div class="score-box"><div class="site">Metacritic</div><div class="val">41</div><div class="note">系列最低</div></div>
+      </div>
+      <div class="bars" id="bars2">
+        <div class="bar-row"><div class="bar-top"><span>豆瓣好评占比（估算）</span><span>约 5 成</span></div><div class="bar-track"><div class="bar-fill" data-w="52"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>海外媒体好评率（烂番茄）</span><span>50%</span></div><div class="bar-track"><div class="bar-fill alt" data-w="50"></div></div></div>
+      </div>
+      <h4 class="dsub">两派观众，各说各话</h4>
+      <div class="split">
+        <div class="split-col good">
+          <h4>给出好评的一方</h4>
+          <ul>
+            <li>"这是粉丝盛宴"——与经典角色重逢和告别的情感冲击足以值回票价。</li>
+            <li>三阵营同台本身就有仪式感，大银幕上值得一看。</li>
+            <li>IMAX 版全球只有中国内地能看，制式加成明显。</li>
+          </ul>
+        </div>
+        <div class="split-col bad">
+          <h4>给出差评的一方</h4>
+          <ul>
+            <li>叙事与《复联3》高度相似：反派主导—分头抵抗—阶段惨败—悬念收尾。</li>
+            <li>角色过多，数十位英雄扎堆，剧情单薄零碎、刻画不足。</li>
+            <li>节奏拖沓，有观众"上映40分钟后昏昏欲睡"。</li>
+          </ul>
+        </div>
+      </div>
+      <p class="dp">也有观众把评价落在"定位"上：如果把它当作多元宇宙传奇的收束仪式，它完成了任务；如果当作一部独立电影来看，它更像一次被拉长的大型预告。</p>
+    `
+  },
+  cast: {
+    kicker: "03 / 三阵营阵容",
+    title: "复仇者、X战警、神奇四侠：谁站在同一张桌上",
+    sub: "这是漫威电影宇宙第一次把三个此前各自独立的英雄阵营硬拉到同一场危机里。点击下方标签切换阵营；把鼠标移到角色卡上（手机端点一下）会翻到背面看演员照片。",
+    body: `
+      <div class="tabs">
+        <button class="tab on" data-team="avengers">复仇者阵营</button>
+        <button class="tab" data-team="xmen">X 战警</button>
+        <button class="tab" data-team="ff">神奇四侠</button>
+        <button class="tab" data-team="other">其他 / 瓦坎达</button>
+      </div>
+      <div class="team on" data-team="avengers">
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>雷神</b>
+              <div class="actor">克里斯·海姆斯沃斯</div>
+              <p>三大阵营里最早与毁灭博士正面对上的英雄之一，预告中雷神之锤曾被对手夺走。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GtNaboFQKo0h04xEW68cg8NdnvU" alt="克里斯·海姆斯沃斯 饰演 雷神">
+              <div class="back-cap"><b>雷神</b><span>克里斯·海姆斯沃斯</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>史蒂夫·罗杰斯</b>
+              <div class="actor">克里斯·埃文斯</div>
+              <p>《复联4》之后再度回归，具体身份与时间线是影片的悬念之一。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KE8zbRnHfon5XrxxSRkc6h8fn0f" alt="克里斯·埃文斯 饰演 史蒂夫·罗杰斯">
+              <div class="back-cap"><b>史蒂夫·罗杰斯</b><span>克里斯·埃文斯</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>美国队长（山姆·威尔逊）</b>
+              <div class="actor">安东尼·麦凯</div>
+              <p>接过盾牌的新任美队，代表当下时间线的复仇者核心。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y6h8bjCXMod8TMxtQ7kc3YQInOE" alt="安东尼·麦凯 饰演 美国队长（山姆·威尔逊）">
+              <div class="back-cap"><b>美国队长（山姆·威尔逊）</b><span>安东尼·麦凯</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>蚁人</b>
+              <div class="actor">保罗·路德</div>
+              <p>多元宇宙故事线的常客，与量子领域设定关系密切。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GOcsbvGVuoDfRjxwVIXcdlB0nUd" alt="保罗·路德 饰演 蚁人">
+              <div class="back-cap"><b>蚁人</b><span>保罗·路德</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>尚气</b>
+              <div class="actor">刘思慕</div>
+              <p>新一代复仇者成员，代表第四阶段之后的新血。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R48SbxntTosKpzxeVSScxtt9nig" alt="刘思慕 饰演 尚气">
+              <div class="back-cap"><b>尚气</b><span>刘思慕</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>叶莲娜</b>
+              <div class="actor">佛罗伦斯·珀</div>
+              <p>黑寡妇的继承者，雷霆特攻队线延伸至此。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PFYPbpaXCoXhzdxw0RLcmSpwnIy" alt="佛罗伦斯·珀 饰演 叶莲娜">
+              <div class="back-cap"><b>叶莲娜</b><span>佛罗伦斯·珀</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="team" data-team="xmen">
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>X 教授</b>
+              <div class="actor">帕特里克·斯图尔特</div>
+              <p>2000年代《X战警》系列的元老，跨代回归。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AH04bVn4AoOLn5xfugicEVdtn2e" alt="帕特里克·斯图尔特 饰演 X 教授">
+              <div class="back-cap"><b>X 教授</b><span>帕特里克·斯图尔特</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>万磁王</b>
+              <div class="actor">伊恩·麦克莱恩</div>
+              <p>与 X 教授再度同框，是老粉丝最直接的情怀点。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q8anb6DqroFMeNxC8jKcLXpsnMf" alt="伊恩·麦克莱恩 饰演 万磁王">
+              <div class="back-cap"><b>万磁王</b><span>伊恩·麦克莱恩</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>镭射眼</b>
+              <div class="actor">詹姆斯·麦斯登</div>
+              <p>原版 X 战警阵容成员，随阵营一同进入多元宇宙危机。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fp6Zb3ErLoRxTexSmO9czKFKnrb" alt="詹姆斯·麦斯登 饰演 镭射眼">
+              <div class="back-cap"><b>镭射眼</b><span>詹姆斯·麦斯登</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>魔形女</b>
+              <div class="actor">丽贝卡·罗梅恩</div>
+              <p>老版阵容回归，与万磁王的阵营关系是看点。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QhVGbSwlLo5ThSxiwLKcPaWenbc" alt="丽贝卡·罗梅恩 饰演 魔形女">
+              <div class="back-cap"><b>魔形女</b><span>丽贝卡·罗梅恩</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="team" data-team="ff">
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>神奇先生 里德·理查兹</b>
+              <div class="actor">佩德罗·帕斯卡</div>
+              <p>毁灭博士的老对手，四侠与本片反派之间的私人旧账，是故事的关键钩子。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PfKobyRM5ouf02xX0mfcgAAFntg" alt="佩德罗·帕斯卡 饰演 神奇先生 里德·理查兹">
+              <div class="back-cap"><b>神奇先生 里德·理查兹</b><span>佩德罗·帕斯卡</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>隐形女 苏·斯托姆</b>
+              <div class="actor">凡妮莎·柯比</div>
+              <p>四侠的核心成员，在“入侵”抉择中承担道德重量。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JFbjb0irYoP8wKxc8Buc8mBAnKh" alt="凡妮莎·柯比 饰演 隐形女 苏·斯托姆">
+              <div class="back-cap"><b>隐形女 苏·斯托姆</b><span>凡妮莎·柯比</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>霹雳火 约翰尼·斯托姆</b>
+              <div class="actor">约瑟夫·奎恩</div>
+              <p>由《神奇四侠：第一步》引入的阵容延续至此。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hsi3bqHzboFji3xwT71cHTM7nLf" alt="约瑟夫·奎恩 饰演 霹雳火 约翰尼·斯托姆">
+              <div class="back-cap"><b>霹雳火 约翰尼·斯托姆</b><span>约瑟夫·奎恩</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>石头人 本·格瑞姆</b>
+              <div class="actor">埃邦·莫斯-巴赫拉赫</div>
+              <p>四侠成员，与里德一同面对杜姆。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D9KSbd83wo3ySIxDCXUct2mqnxh" alt="埃邦·莫斯-巴赫拉赫 饰演 石头人 本·格瑞姆">
+              <div class="back-cap"><b>石头人 本·格瑞姆</b><span>埃邦·莫斯-巴赫拉赫</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="team" data-team="other">
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>洛基</b>
+              <div class="actor">汤姆·希德勒斯顿</div>
+              <p>多元宇宙线的关键人物，身份已非同往日。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ID35b6KMkozriPxD36rc6UyhnHe" alt="汤姆·希德勒斯顿 饰演 洛基">
+              <div class="back-cap"><b>洛基</b><span>汤姆·希德勒斯顿</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>冬兵</b>
+              <div class="actor">塞巴斯蒂安·斯坦</div>
+              <p>与山姆·威尔逊的老搭档关系延续。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ya2xbIBDcof0esxfr8gc7eiknZf" alt="塞巴斯蒂安·斯坦 饰演 冬兵">
+              <div class="back-cap"><b>冬兵</b><span>塞巴斯蒂安·斯坦</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>苏睿</b>
+              <div class="actor">莱蒂希娅·赖特</div>
+              <p>瓦坎达一方代表。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P1P7bglPLoFkODxoyuWcq6hTnpc" alt="莱蒂希娅·赖特 饰演 苏睿">
+              <div class="back-cap"><b>苏睿</b><span>莱蒂希娅·赖特</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>姆巴库</b>
+              <div class="actor">温斯顿·杜克</div>
+              <p>瓦坎达战士，随阵营加入战场。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EMVibtCBNozC52xS20LchrcTnGf" alt="温斯顿·杜克 饰演 姆巴库">
+              <div class="back-cap"><b>姆巴库</b><span>温斯顿·杜克</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="member">
+          <div class="member-inner">
+            <div class="member-face front">
+              <b>卡特特工</b>
+              <div class="actor">海莉·阿特维尔</div>
+              <p>与史蒂夫·罗杰斯相关，是时间线话题的一部分。</p>
+              <span class="flip-hint">悬停看照片</span>
+            </div>
+            <div class="member-face back">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mo8RbzFx1og8wBx8G97cK0pMnFg" alt="海莉·阿特维尔 饰演 卡特特工">
+              <div class="back-cap"><b>卡特特工</b><span>海莉·阿特维尔</span><em>悬停或点击可翻回</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="dp" style="margin-top:24px">影片阵容在2025年3月26日的长时间直播中逐个公布，官方口径称其为"横跨三个宇宙"的集结；也有部分角色至今未被官方完全说明。</p>
+    `
+  },
+  doom: {
+    kicker: "04 / 毁灭博士",
+    title: "唐尼回来了，但这次他戴着面具",
+    sub: "维克多·冯·杜姆——漫威漫画里最古老的反派之一，精通科技与魔法。这一次，扮演他的是曾经的钢铁侠。",
+    body: `
+      <figure class="reveal"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IXZYbxfpJoQeqtxBTC7cXzI5nNf" alt="毁灭博士王座海报"><figcaption>毁灭博士版海报，标语 "BOW DOWN BEFORE ME"。唐尼以此角色重返漫威电影宇宙，身份从英雄转为反派。</figcaption></figure>
+      <h4 class="dsub">官方设定：入侵（Incursion）</h4>
+      <p class="dp">按漫威官方的解释，本片设定来自漫画《Time Runs Out》中的"入侵"——两个宇宙相互坍缩、彼此毁灭。导演安东尼·罗素说："我们面对的是最大规模的一次入侵，所有角色都在与倒计时赛跑，只有几个小时去解决。"</p>
+      <p class="dp">应对方式有两条：摧毁正在入侵的那个宇宙，保住自己；或者设法阻止入侵发生。前者自私，后者无私。乔·罗素补充："这是一个地平线非常清晰的事件，他们只有几个小时。"</p>
+      <h4 class="dsub">杜姆与钢铁侠，到底是什么关系</h4>
+      <p class="dp">官方明确表示，目前并没有确认托尼·斯塔克与毁灭博士之间存在关联，所有"钢铁侠黑化"的说法都只是推测。对观众而言，这份刻意的模糊本身就是营销的一部分：同一个演员、两种身份，情怀与悬念被绑在了一起。</p>
+      <h4 class="dsub">为什么换掉了"康"</h4>
+      <p class="dp">2022年7月，漫威曾宣布《复仇者联盟5》为《康之王朝》；《蚁人与黄蜂女：量子狂潮》口碑不佳，加上康的扮演者乔纳森·梅杰斯的法律问题，漫威转向。2024年7月，罗素兄弟宣布回归执导，片名改为《毁灭日》，唐尼以毁灭博士身份重返。</p>
+    `
+  },
+  archive: {
+    kicker: "05 / 影片档案",
+    title: "《复仇者联盟5：毁灭之日》完整档案",
+    sub: "片名、主创、片长、上映时间与市场表现，一页看完。",
+    body: `
+      <table>
+        <caption>影片基础信息</caption>
+        <tbody>
+          <tr><th style="width:28%">中文片名</th><td>复仇者联盟5：毁灭之日</td></tr>
+          <tr><th>英文片名</th><td>Avengers: Doomsday</td></tr>
+          <tr><th>导演</th><td>安东尼·罗素 / 乔·罗素</td></tr>
+          <tr><th>制片</th><td>凯文·费奇 等</td></tr>
+          <tr><th>配乐</th><td>艾伦·西尔维斯特里</td></tr>
+          <tr><th>片长</th><td>151 分钟</td></tr>
+          <tr><th>类型</th><td>动作 / 科幻 / 冒险</td></tr>
+          <tr><th>内地上映</th><td>2026年12月16日（早于北美两天）</td></tr>
+          <tr><th>北美上映</th><td>2026年12月18日</td></tr>
+          <tr><th>特殊制式</th><td>IMAX 版仅在中国内地上映</td></tr>
+        </tbody>
+      </table>
+      <h4 class="dsub">市场表现</h4>
+      <div class="bars" id="bars3">
+        <div class="bar-row"><div class="bar-top"><span>内地首日票房（亿元）</span><span>2.3</span></div><div class="bar-track"><div class="bar-fill" data-w="100"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>预售票房（亿元）</span><span>3.0</span></div><div class="bar-track"><div class="bar-fill" data-w="100"></div></div></div>
+        <div class="bar-row"><div class="bar-top"><span>预测总票房（亿元）</span><span>24.08</span></div><div class="bar-track"><div class="bar-fill alt" data-w="100"></div></div></div>
+      </div>
+      <p class="dp">影片于2025年3月26日开拍，同日通过近六小时的直播逐个公布演员阵容。作为多元宇宙传奇的收束之作，它之后还有一部《复仇者联盟6》承接终章。</p>
+    `
+  }
+};
+
+/* ================= 路由 ================= */
+const homeView = document.getElementById('viewHome');
+const detailView = document.getElementById('viewDetail');
+const dBody = document.getElementById('dBody');
+const progress = document.getElementById('progress');
+let currentKey = '';
+
+function showHome(){
+  detailView.classList.remove('on');
+  homeView.style.display = '';
+  document.getElementById('masthead').style.display = '';
+  document.title = 'avengers5 · 《复仇者联盟5：毁灭之日》上映观察';
+  currentKey = '';
+  window.scrollTo({top:0,behavior:'instant'});
+  bindReveal();
+}
+
+function showDetail(key){
+  const v = VIEWS[key];
+  if(!v){ showHome(); return; }
+  document.getElementById('dKicker').textContent = v.kicker;
+  document.getElementById('dTitle').textContent = v.title;
+  document.getElementById('dSub').textContent = v.sub;
+  document.getElementById('dCrumb').textContent = '首页 / ' + v.kicker.split('/')[1].trim();
+  dBody.innerHTML = v.body;
+  homeView.style.display = 'none';
+  document.getElementById('masthead').style.display = 'none';
+  detailView.classList.add('on');
+  document.title = v.title + ' · avengers5';
+  currentKey = key;
+  window.scrollTo({top:0,behavior:'instant'});
+  animateBars(detailView);
+  bindReveal();
+  bindTabs();
+}
+
+function go(key){
+  if(key === 'home'){
+    if(location.hash) location.hash = '';
+    else showHome();
+  } else {
+    location.hash = '#/' + key;
+  }
+}
+
+function route(){
+  const h = location.hash.replace(/^#\/?/,'');
+  if(h && VIEWS[h]) showDetail(h);
+  else showHome();
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+
+/* ================= 交互绑定（事件委托） ================= */
+document.addEventListener('click', e => {
+  const back = e.target.closest('[data-back]');
+  if(back){ go('home'); return; }
+
+  const mem = e.target.closest('.member');
+  if(mem){ mem.classList.toggle('flipped'); return; }
+
+  const tab = e.target.closest('.tab');
+  if(tab){
+    const wrap = tab.closest('.detail-wrap') || document;
+    wrap.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t===tab));
+    wrap.querySelectorAll('.team').forEach(t=>t.classList.toggle('on', t.dataset.team === tab.dataset.team));
+    return;
+  }
+
+  const el = e.target.closest('[data-view]');
+  if(el){
+    const key = el.dataset.view;
+    if(key === 'home'){
+      if(location.hash) location.hash = ''; else showHome();
+      return;
+    }
+    if(currentKey === key) return;
+    go(key);
+  }
+});
+
+/* 灯箱 */
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+document.addEventListener('click', e => {
+  const img = e.target.closest('figure img');
+  if(img){ lbImg.src = img.src; lightbox.classList.add('on'); }
+});
+document.getElementById('lbClose').addEventListener('click', ()=>lightbox.classList.remove('on'));
+lightbox.addEventListener('click', e => { if(e.target === lightbox) lightbox.classList.remove('on'); });
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    if(lightbox.classList.contains('on')) lightbox.classList.remove('on');
+    else if(currentKey) go('home');
+  }
+});
+
+/* 阅读进度 */
+window.addEventListener('scroll', () => {
+  if(currentKey){ progress.style.width = '0%'; return; }
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+}, {passive:true});
+
+/* 进场动画 */
+let io;
+function bindReveal(){
+  if(io) io.disconnect();
+  io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* 条形图动画 */
+function animateBars(scope){
+  const bars = scope.querySelectorAll('.bar-fill');
+  bars.forEach(b=>{ b.style.width = '0%'; });
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{ bars.forEach(b=>{ b.style.width = (b.dataset.w || 60) + '%'; }); }, 60);
+  });
+}
+
+/* ================= 主题切换 ================= */
+const rootEl = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t){
+  rootEl.dataset.theme = t;
+  themeBtn.querySelector('span').textContent = (t === 'dark' ? '浅色' : '深色');
+  themeBtn.querySelector('i').textContent = (t === 'dark' ? '☀' : '◐');
+  try{ localStorage.setItem('avengers5-theme', t); }catch(err){}
+}
+(function initTheme(){
+  let saved = null;
+  try{ saved = localStorage.getItem('avengers5-theme'); }catch(err){}
+  if(!saved){
+    saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(saved);
+})();
+themeBtn.addEventListener('click', ()=>{
+  applyTheme(rootEl.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
+/* 初始化 */
+if(location.hash && VIEWS[location.hash.replace(/^#\/?/,'')]) route(); else showHome();
+bindReveal();
+</script>
+
+</body>
+</html>
